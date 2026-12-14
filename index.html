@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VESA — Мебель на заказ в Сургуте</title>
+<meta name="description" content="VESA — корпусная мебель на заказ от производителя в Сургуте: кухни, шкафы, гардеробные, прихожие, спальни и детские под ключ. Бесплатный замер и расчёт.">
+<meta name="theme-color" content="#F5F0EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F0EA;
+  --sand:#EAE0D5;
+  --sand-dark:#D9CBBB;
+  --coffee:#5C4938;
+  --coffee-dark:#463829;
+  --text:#22201E;
+  --muted:#6B625A;
+  --white:#FFFFFF;
+  --radius:22px;
+  --radius-sm:14px;
+  --shadow:0 18px 50px -20px rgba(70,56,41,.35);
+  --serif:'Cormorant Garamond','Playfair Display',Georgia,serif;
+  --sans:'Manrope','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --header-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;color:var(--text)}
+p{margin:0}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;scroll-margin-top:calc(var(--header-h) - 10px)}
+.eyebrow{
+  display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--coffee);margin-bottom:14px;
+}
+.section-head{max-width:640px;margin-bottom:40px}
+.section-head h2{font-size:clamp(32px,6vw,52px)}
+.section-head p{margin-top:14px;color:var(--muted)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 28px;border-radius:999px;border:1px solid transparent;
+  font-size:15px;font-weight:600;cursor:pointer;transition:.25s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--coffee);color:var(--white);box-shadow:0 10px 26px -10px rgba(92,73,56,.7)}
+.btn-primary:hover{background:var(--coffee-dark);transform:translateY(-2px)}
+.btn-glass{
+  background:rgba(255,255,255,.45);color:var(--coffee-dark);
+  border-color:rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+}
+.btn-glass:hover{background:rgba(255,255,255,.75);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--coffee);border-color:var(--coffee)}
+.btn-outline:hover{background:var(--coffee);color:var(--white)}
+.btn-sm{padding:11px 20px;font-size:14px}
+.btn-lg{padding:20px 40px;font-size:17px}
+
+/* Header */
+.header{
+  position:fixed;top:12px;left:0;right:0;z-index:100;padding:0 12px;
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 14px 0 24px;border-radius:999px;
+  background:rgba(245,240,234,.62);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 10px 36px -18px rgba(70,56,41,.4);
+  transition:.3s ease;
+}
+.header.scrolled .header-inner{background:rgba(245,240,234,.88)}
+.logo{display:flex;align-items:baseline;gap:10px;line-height:1}
+.logo b{font-family:var(--serif);font-size:32px;font-weight:700;letter-spacing:.14em;color:var(--coffee)}
+.logo span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.nav{display:none}
+.nav a{font-size:14px;font-weight:600;color:var(--text);padding:8px 14px;border-radius:999px;transition:.2s}
+.nav a:hover{background:rgba(92,73,56,.1);color:var(--coffee)}
+.header-cta{display:none}
+.burger{
+  width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--coffee);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.burger span{width:20px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:90;background:rgba(245,240,234,.96);
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;
+  opacity:0;pointer-events:none;transition:.35s ease;padding:100px 24px 40px;
+}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a.link{
+  font-family:var(--serif);font-size:36px;font-weight:600;color:var(--coffee-dark);padding:8px 0;
+  transform:translateY(14px);opacity:0;transition:.4s ease;
+}
+.mobile-menu.open a.link{transform:none;opacity:1}
+.mobile-menu .btn{margin-top:24px}
+
+/* Placeholder images */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#EAE0D5 0%,#D9CBBB 100%)}
+.ph::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 25% 20%,rgba(255,255,255,.55),transparent 45%),
+    radial-gradient(circle at 80% 85%,rgba(92,73,56,.12),transparent 50%);
+}
+.ph::after{
+  content:"Фото: " attr(data-file);
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;color:var(--coffee);
+  background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;
+}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+/* Hero */
+.hero{padding:calc(var(--header-h) + 52px) 0 56px}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.hero h1{font-size:clamp(40px,9vw,76px);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--coffee)}
+.hero-sub{margin-top:22px;font-size:17px;color:var(--muted);max-width:560px}
+.hero-actions{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.hero-actions .btn{width:100%}
+.hero-stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.hero-stats div b{display:block;font-family:var(--serif);font-size:38px;color:var(--coffee);line-height:1}
+.hero-stats div span{font-size:13px;color:var(--muted)}
+.hero-media{
+  position:relative;border-radius:30px;aspect-ratio:4/4.4;box-shadow:var(--shadow);
+}
+.hero-media.ph{border-radius:30px}
+.hero-badge{
+  position:absolute;left:16px;bottom:16px;z-index:2;padding:12px 18px;border-radius:16px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  font-size:13px;font-weight:600;color:var(--coffee-dark);
+}
+.hero-badge b{display:block;font-family:var(--serif);font-size:22px;color:var(--coffee)}
+
+/* Advantages */
+.adv-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.adv{
+  background:var(--sand);border-radius:var(--radius);padding:28px;
+  transition:.3s ease;border:1px solid transparent;
+}
+.adv:hover{transform:translateY(-4px);background:var(--white);border-color:var(--sand-dark);box-shadow:var(--shadow)}
+.adv .icon{
+  width:56px;height:56px;border-radius:16px;background:var(--coffee);color:#fff;
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+}
+.adv .icon svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.adv h3{font-size:25px;margin-bottom:8px}
+.adv p{font-size:14.5px;color:var(--muted)}
+
+/* Catalog */
+.catalog{background:var(--sand);border-radius:40px 40px 0 0}
+.cat-grid{display:grid;gap:18px;grid-template-columns:1fr}
+.card{
+  background:var(--bg);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+  transition:.3s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card .ph{aspect-ratio:16/10}
+.card-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:28px}
+.card p{font-size:14.5px;color:var(--muted);flex:1}
+.price{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--coffee);margin-top:4px}
+.price small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted)}
+.card .btn{margin-top:8px;width:100%}
+
+/* Calculator */
+.calc-wrap{
+  display:grid;gap:28px;background:var(--coffee);color:#fff;border-radius:34px;padding:28px 22px;
+  position:relative;overflow:hidden;
+}
+.calc-wrap::before{
+  content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%);
+}
+.calc-wrap .eyebrow{color:var(--sand-dark)}
+.calc-wrap h2{color:#fff;font-size:clamp(32px,6vw,50px)}
+.calc-wrap .lead{margin-top:14px;color:rgba(255,255,255,.75)}
+.calc-panel{
+  position:relative;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-radius:26px;padding:24px;
+}
+.calc-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sand-dark);margin-bottom:10px;display:block}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:26px}
+.seg button{
+  padding:14px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.3);
+  background:transparent;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:.2s;
+}
+.seg button small{display:block;font-size:12px;font-weight:500;opacity:.7;margin-top:2px}
+.seg button.active{background:#fff;color:var(--coffee-dark);border-color:#fff}
+.len-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.len-val{font-family:var(--serif);font-size:38px;font-weight:700;line-height:1}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;
+  background:rgba(255,255,255,.3);outline:none;margin:18px 0 8px;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;cursor:pointer;
+  border:6px solid var(--sand-dark);box-shadow:0 4px 14px rgba(0,0,0,.3);
+}
+input[type=range]::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;background:#fff;cursor:pointer;border:6px solid var(--sand-dark);
+}
+.range-scale{display:flex;justify-content:space-between;font-size:12px;opacity:.65;margin-bottom:24px}
+.result{
+  background:#fff;color:var(--text);border-radius:18px;padding:20px;margin-bottom:16px;
+}
+.result span{font-size:13px;color:var(--muted)}
+.result b{display:block;font-family:var(--serif);font-size:clamp(34px,8vw,46px);color:var(--coffee);line-height:1.1;margin-top:2px}
+.calc-note{font-size:12.5px;color:rgba(255,255,255,.65);margin-top:14px}
+.calc-panel .btn{width:100%;background:#fff;color:var(--coffee-dark)}
+.calc-panel .btn:hover{background:var(--sand)}
+
+/* Portfolio */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{
+  padding:11px 20px;border-radius:999px;border:1px solid var(--sand-dark);background:transparent;
+  color:var(--coffee);font-size:14px;font-weight:600;cursor:pointer;transition:.2s;
+}
+.filters button.active,.filters button:hover{background:var(--coffee);color:#fff;border-color:var(--coffee)}
+.gallery{display:grid;gap:14px;grid-template-columns:1fr}
+.work{
+  position:relative;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;aspect-ratio:4/3.4;
+  transition:opacity .35s,transform .35s;
+}
+.work.hide{display:none}
+.work .ph{position:absolute;inset:0}
+.work img{transition:transform .6s ease}
+.work:hover img{transform:scale(1.06)}
+.work-cap{
+  position:absolute;left:12px;right:12px;bottom:12px;z-index:2;padding:14px 16px;border-radius:16px;
+  background:rgba(245,240,234,.7);border:1px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.work-cap b{display:block;font-family:var(--serif);font-size:21px;line-height:1.15}
+.work-cap span{font-size:13px;color:var(--muted)}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:200;background:rgba(24,20,17,.94);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.lightbox.open{display:flex}
+.lb-figure{margin:0;max-width:1100px;width:100%;text-align:center;color:#fff}
+.lb-stage{
+  position:relative;width:100%;max-height:72vh;display:flex;align-items:center;justify-content:center;
+}
+.lb-stage img{max-width:100%;max-height:72vh;border-radius:14px;object-fit:contain}
+.lb-fallback{
+  width:min(100%,720px);aspect-ratio:4/3;border-radius:18px;
+  background:linear-gradient(135deg,#EAE0D5,#D9CBBB);color:var(--coffee);
+  display:flex;align-items:center;justify-content:center;font-weight:600;
+}
+.lb-cap{margin-top:16px}
+.lb-cap b{font-family:var(--serif);font-size:26px;display:block}
+.lb-cap span{color:rgba(255,255,255,.7);font-size:14px}
+.lb-btn{
+  position:absolute;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:.2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+.lb-close{top:16px;right:16px}
+.lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb-next{right:12px;top:50%;transform:translateY(-50%)}
+
+/* Steps */
+.steps{background:var(--sand);border-radius:40px}
+.steps-list{display:grid;gap:14px;counter-reset:s;grid-template-columns:1fr}
+.step{background:var(--bg);border-radius:var(--radius);padding:26px;position:relative}
+.step::before{
+  counter-increment:s;content:counter(s);
+  font-family:var(--serif);font-size:62px;font-weight:700;line-height:1;color:var(--sand-dark);
+  display:block;margin-bottom:10px;
+}
+.step h3{font-size:25px;margin-bottom:6px}
+.step p{font-size:14.5px;color:var(--muted)}
+
+/* Trust */
+.trust-badge{
+  display:grid;gap:22px;background:var(--coffee);color:#fff;border-radius:30px;padding:30px 24px;
+}
+.trust-top{display:flex;align-items:center;gap:16px}
+.shield{
+  flex:none;width:62px;height:62px;border-radius:18px;background:rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;
+}
+.shield svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trust-top h3{color:#fff;font-size:27px}
+.trust-top p{font-size:13.5px;color:rgba(255,255,255,.72)}
+.trust-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trust-stats div{background:rgba(255,255,255,.1);border-radius:16px;padding:16px}
+.trust-stats b{display:block;font-family:var(--serif);font-size:32px;line-height:1.05}
+.trust-stats span{font-size:12.5px;color:rgba(255,255,255,.72)}
+
+/* Contacts */
+.contacts{background:var(--coffee-dark);color:#fff;border-radius:40px 40px 0 0;padding-bottom:36px}
+.contacts h2{color:#fff;font-size:clamp(34px,7vw,56px)}
+.contacts .eyebrow{color:var(--sand-dark)}
+.contact-grid{display:grid;gap:26px;margin-top:34px}
+.info-list{display:grid;gap:18px}
+.info-item{display:flex;gap:14px}
+.info-item svg{flex:none;width:26px;height:26px;stroke:var(--sand-dark);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.info-item b{display:block;font-size:15px}
+.info-item span{font-size:14px;color:rgba(255,255,255,.7)}
+.contacts .big-cta{margin-top:30px}
+.contacts .big-cta .btn{width:100%;background:#fff;color:var(--coffee-dark)}
+.contacts .big-cta .btn:hover{background:var(--sand)}
+.map-card{
+  position:relative;border-radius:var(--radius);overflow:hidden;min-height:280px;display:block;
+  background:#E9DFD2;border:1px solid rgba(255,255,255,.2);
+}
+.map-card svg.map{position:absolute;inset:0;width:100%;height:100%}
+.map-pin{
+  position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);z-index:2;
+  animation:bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-112%)}}
+.map-label{
+  position:absolute;left:14px;right:14px;bottom:14px;z-index:2;border-radius:16px;padding:14px 16px;
+  background:rgba(245,240,234,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;
+}
+.map-label b{display:block;font-family:var(--serif);font-size:20px;color:var(--coffee)}
+.map-label i{
+  flex:none;font-style:normal;font-weight:600;font-size:13px;padding:9px 14px;border-radius:999px;
+  background:var(--coffee);color:#fff;
+}
+.copyright{
+  margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15);
+  font-size:13px;color:rgba(255,255,255,.55);display:flex;flex-direction:column;gap:6px;
+}
+
+/* Floating mobile CTA */
+.fab{
+  position:fixed;right:14px;bottom:14px;z-index:80;
+  padding:14px 22px;border-radius:999px;background:var(--coffee);color:#fff;font-weight:600;font-size:14px;
+  box-shadow:0 14px 34px -10px rgba(70,56,41,.8);transition:.3s;
+}
+.fab.hidden{opacity:0;pointer-events:none;transform:translateY(20px)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);z-index:300;
+  background:var(--text);color:#fff;padding:14px 22px;border-radius:999px;font-size:14px;font-weight:500;
+  opacity:0;pointer-events:none;transition:.35s;max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Tablet */
+@media (min-width:640px){
+  .container{padding:0 32px}
+  .hero-actions{flex-direction:row}
+  .hero-actions .btn{width:auto}
+  .adv-grid,.cat-grid,.gallery{grid-template-columns:repeat(2,1fr)}
+  .steps-list{grid-template-columns:repeat(2,1fr)}
+  .trust-stats{grid-template-columns:repeat(4,1fr)}
+  .calc-wrap{padding:40px}
+  .contacts .big-cta .btn{width:auto}
+}
+/* Desktop */
+@media (min-width:960px){
+  section{padding:104px 0}
+  .nav{display:flex;gap:2px}
+  .header-cta{display:inline-flex}
+  .burger,.mobile-menu,.fab{display:none}
+  .hero{padding-top:calc(var(--header-h) + 80px)}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:60px}
+  .hero-media{aspect-ratio:4/4.8}
+  .adv-grid{grid-template-columns:repeat(3,1fr)}
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+  .card .ph{aspect-ratio:4/3.6}
+  .calc-wrap{grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .steps-list{grid-template-columns:repeat(5,1fr)}
+  .step{padding:24px 20px}
+  .step h3{font-size:22px}
+  .trust-badge{grid-template-columns:1fr 1.4fr;align-items:center;padding:38px}
+  .contact-grid{grid-template-columns:1fr 1fr;gap:48px}
+  .copyright{flex-direction:row;justify-content:space-between}
+}
+@media (max-width:380px){
+  .logo span{display:none}
+  .container{padding:0 16px}
+  .calc-panel{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="VESA — мебель на заказ">
+      <b>VESA</b><span>мебель на заказ</span>
+    </a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="#advantages">Преимущества</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#process">Этапы работы</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://www.avito.ru/brands/d30ed29a552d823b1dbbd8396b8bca40?src=sharing" target="_blank" rel="noopener">Написать на Авито</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a class="link" href="#advantages">Преимущества</a>
+  <a class="link" href="#catalog">Каталог</a>
+  <a class="link" href="#process">Этапы работы</a>
+  <a class="link" href="#portfolio">Портфолио</a>
+  <a class="link" href="#contacts">Контакты</a>
+  <a class="btn btn-primary btn-lg" href="https://www.avito.ru/brands/d30ed29a552d823b1dbbd8396b8bca40?src=sharing" target="_blank" rel="noopener">Написать на Авито</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Сургут · Мебель от производителя</span>
+      <h1>VESA — Индивидуальные решения для <em>вашего дома</em></h1>
+      <p class="hero-sub">Изготовление корпусной мебели от производителя на заказ в Сургуте. Кухни, шкафы, гардеробные, прихожие, спальни и детские под ключ.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#calculator">Рассчитать стоимость</a>
+        <a class="btn btn-glass" href="#portfolio">Смотреть работы</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>10+</b><span>лет опыта</span></div>
+        <div><b>2 года</b><span>гарантии</span></div>
+        <div><b>0 ₽</b><span>замер и расчёт</span></div>
+      </div>
+    </div>
+    <div class="hero-media ph reveal" data-file="banner.jpg">
+      <img src="banner.jpg" alt="VESA — мебель на заказ в Сургуте" onerror="this.style.display='none'">
+      <div class="hero-badge"><b>Сургут</b>Свой цех · своя сборка</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADVANTAGES ============ -->
+<section id="advantages">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Почему VESA</span>
+      <h2>Мебель, сделанная под вашу жизнь</h2>
+      <p>Работаем напрямую, без посредников и накруток: от замера до установки отвечаем за каждую деталь.</p>
+    </div>
+    <div class="adv-grid">
+      <article class="adv reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Более 10 лет опыта</h3>
+        <p>Знаем, как должна работать мебель в реальных квартирах и домах Севера.</p>
+      </article>
+      <article class="adv reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="m13 7 4 4M9 11l2 2"/></svg></div>
+        <h3>Изготовление по вашим размерам</h3>
+        <p>Учитываем каждую нишу, угол и нестандартную стену — без компромиссов и зазоров.</p>
+      </article>
+      <article class="adv reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 3V10l6 3V6h3v15z"/><path d="M3 21h18"/></svg></div>
+        <h3>Собственное производство</h3>
+        <p>Контролируем качество на каждом этапе и держим честные сроки и цены.</p>
+      </article>
+      <article class="adv reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Гарантия 2 года</h3>
+        <p>Отвечаем за конструкцию, фурнитуру и монтаж — решаем любые вопросы после установки.</p>
+      </article>
+      <article class="adv reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg></div>
+        <h3>Удобная рассрочка</h3>
+        <p>Разбейте оплату на комфортные платежи и получите мебель мечты уже сейчас.</p>
+      </article>
+      <article class="adv reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M4 14v6h6M20 10V4h-6"/><path d="M8 8l2 2M12 12l2 2"/></svg></div>
+        <h3>Бесплатный замер и расчёт</h3>
+        <p>Приедем в удобное время по Сургуту, замерим и посчитаем стоимость без обязательств.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section id="catalog" class="catalog">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Каталог и цены</span>
+      <h2>Что мы изготавливаем</h2>
+      <p>Ориентировочные цены за погонный метр. Точная стоимость зависит от материалов, фурнитуры и техники.</p>
+    </div>
+    <div class="cat-grid">
+      <article class="card reveal">
+        <div class="ph" data-file="kitchen1.jpg"><img src="kitchen1.jpg" alt="Кухня на заказ" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="card-body">
+          <h3>Кухни от производителя на заказ</h3>
+          <p>Современные угловые и прямые кухни с подсветкой, доводчиками и встроенной техникой.</p>
+          <div class="price">от 40 000 ₽ <small>/ погонный метр</small></div>
+          <a class="btn btn-primary btn-sm" href="#calculator" data-calc="kitchen">Узнать стоимость</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph" data-file="wardrobe1.jpg"><img src="wardrobe1.jpg" alt="Шкаф на заказ" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="card-body">
+          <h3>Шкафы на заказ</h3>
+          <p>Распашные шкафы в потолок, шкафы-купе, встроенные модели с зеркалами.</p>
+          <div class="price">от 20 000 ₽ <small>/ погонный метр</small></div>
+          <a class="btn btn-primary btn-sm" href="#calculator" data-calc="wardrobe">Узнать стоимость</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph" data-file="hallway1.jpg"><img src="hallway1.jpg" alt="Гардеробная и прихожая на заказ" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="card-body">
+          <h3>Гардеробные и прихожие</h3>
+          <p>Системы хранения с подсветкой под ваши размеры.</p>
+          <div class="price">Расчёт <small>по индивидуальным размерам</small></div>
+          <a class="btn btn-primary btn-sm" href="https://www.avito.ru/brands/d30ed29a552d823b1dbbd8396b8bca40?src=sharing" target="_blank" rel="noopener">Узнать стоимость</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph" data-file="wardrobe2.jpg"><img src="wardrobe2.jpg" alt="Спальни и детские на заказ" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="card-body">
+          <h3>Спальни, детские и мебель под ключ</h3>
+          <p>Полный комплект мебели в едином стиле интерьера.</p>
+          <div class="price">Под ключ <small>индивидуальный проект</small></div>
+          <a class="btn btn-primary btn-sm" href="https://www.avito.ru/brands/d30ed29a552d823b1dbbd8396b8bca40?src=sharing" target="_blank" rel="noopener">Узнать стоимость</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section id="calculator" style="padding-top:72px">
+  <div class="container">
+    <div class="calc-wrap reveal">
+      <div>
+        <span class="eyebrow">Мини-калькулятор</span>
+        <h2>Узнайте примерную стоимость за 10 секунд</h2>
+        <p class="lead">Выберите тип мебели и длину — получите ориентировочную цену. Точный расчёт после бесплатного замера и 3D-проекта.</p>
+      </div>
+      <div class="calc-panel">
+        <span class="calc-label">Тип мебели</span>
+        <div class="seg" id="calcType">
+          <button type="button" class="active" data-type="kitchen" data-price="40000">Кухня<small>40 000 ₽ / п.м.</small></button>
+          <button type="button" data-type="wardrobe" data-price="20000">Шкаф<small>20 000 ₽ / п.м.</small></button>
+        </div>
+        <div class="len-row">
+          <span class="calc-label" style="margin:0">Длина</span>
+          <span class="len-val"><span id="lenOut">4</span> <small style="font-size:16px;font-family:var(--sans)">п.м.</small></span>
+        </div>
+        <input type="range" id="calcLen" min="1" max="8" step="0.5" value="4" aria-label="Длина в погонных метрах">
+        <div class="range-scale"><span>1 м</span><span>8 м</span></div>
+        <div class="result">
+          <span>Ориентировочная стоимость</span>
+          <b id="calcResult">160 000 ₽</b>
+        </div>
+        <a class="btn" id="calcSend" href="https://www.avito.ru/brands/d30ed29a552d823b1dbbd8396b8bca40?src=sharing" target="_blank" rel="noopener">Отправить расчёт в Авито</a>
+        <p class="calc-note">Расчёт скопируется — просто вставьте его в чат с нами на Авито. Итоговая цена зависит от материалов, фурнитуры и встроенной техники.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section id="portfolio" style="padding-top:24px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Портфолио</span>
+      <h2>Наши работы</h2>
+      <p>Нажмите на фото, чтобы рассмотреть проект крупнее.</p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="active" data-filter="all">Все работы</button>
+      <button data-filter="kitchen">Кухни</button>
+      <button data-filter="wardrobe">Шкафы и прихожие</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure class="work reveal" data-cat="kitchen" data-title="Угловая кухня с подсветкой" data-desc="Эргономичная угловая планировка, LED-подсветка рабочей зоны, доводчики" style="margin:0">
+        <div class="ph" data-file="kitchen1.jpg"><img src="kitchen1.jpg" alt="Угловая кухня с подсветкой" loading="lazy" onerror="this.style.display='none'"></div>
+        <figcaption class="work-cap"><b>Угловая кухня с подсветкой</b><span>Кухни</span></figcaption>
+      </figure>
+      <figure class="work reveal" data-cat="kitchen" data-title="Прямая кухня со встроенной техникой" data-desc="Лаконичные фасады, встроенная техника, продуманное хранение" style="margin:0">
+        <div class="ph" data-file="kitchen2.jpg"><img src="kitchen2.jpg" alt="Прямая кухня со встроенной техникой" loading="lazy" onerror="this.style.display='none'"></div>
+        <figcaption class="work-cap"><b>Прямая кухня со встроенной техникой</b><span>Кухни</span></figcaption>
+      </figure>
+      <figure class="work reveal" data-cat="wardrobe" data-title="Распашной шкаф в потолок" data-desc="Использован каждый сантиметр высоты, внутреннее наполнение под задачи семьи" style="margin:0">
+        <div class="ph" data-file="wardrobe1.jpg"><img src="wardrobe1.jpg" alt="Распашной шкаф в потолок" loading="lazy" onerror="this.style.display='none'"></div>
+        <figcaption class="work-cap"><b>Распашной шкаф в потолок</b><span>Шкафы и прихожие</span></figcaption>
+      </figure>
+      <figure class="work reveal" data-cat="wardrobe" data-title="Шкаф-купе с зеркалом" data-desc="Зеркальные раздвижные двери визуально расширяют пространство" style="margin:0">
+        <div class="ph" data-file="wardrobe2.jpg"><img src="wardrobe2.jpg" alt="Шкаф-купе с зеркалом" loading="lazy" onerror="this.style.display='none'"></div>
+        <figcaption class="work-cap"><b>Шкаф-купе с зеркалом</b><span>Шкафы и прихожие</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" class="steps">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Полный цикл под ключ</span>
+      <h2>Как мы работаем</h2>
+      <p>Пять понятных шагов от первого звонка до готовой мебели в вашем доме.</p>
+    </div>
+    <div class="steps-list">
+      <div class="step reveal"><h3>Бесплатный замер</h3><p>Выезжаем по Сургуту в удобное время, снимаем точные размеры и обсуждаем пожелания.</p></div>
+      <div class="step reveal"><h3>3D-проект и расчёт</h3><p>Показываем, как будет выглядеть мебель, и считаем честную стоимость.</p></div>
+      <div class="step reveal"><h3>Собственное производство</h3><p>Изготавливаем на своём производстве с контролем качества на каждом этапе.</p></div>
+      <div class="step reveal"><h3>Бережная доставка</h3><p>Аккуратно привозим и поднимаем мебель, защищая её и ваш интерьер.</p></div>
+      <div class="step reveal"><h3>Профессиональный монтаж</h3><p>Собираем и устанавливаем, регулируем фурнитуру и убираем за собой.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section id="trust">
+  <div class="container">
+    <div class="trust-badge reveal">
+      <div class="trust-top">
+        <div class="shield"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div>
+          <h3>Надёжный продавец на Авито</h3>
+          <p>Реквизиты и документы проверены</p>
+        </div>
+      </div>
+      <div class="trust-stats">
+        <div><b>5.0 ★</b><span>рейтинг на Авито</span></div>
+        <div><b>50+</b><span>завершённых заказов</span></div>
+        <div><b>1 час</b><span>отвечаем на сообщения</span></div>
+        <div><b>✓</b><span>документы проверены</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section id="contacts" class="contacts">
+  <div class="container">
+    <span class="eyebrow">Контакты и география</span>
+    <h2>Работаем по всему Сургуту</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="info-list">
+          <div class="info-item">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <div><b>Сургут, ХМАО — Югра</b><span>р-н Центральный, ориентир: ул. 30 лет Победы, 11 / пр-д Советов</span></div>
+          </div>
+          <div class="info-item">
+            <svg viewBox="0 0 24 24"><path d="M3 12h13M12 6l6 6-6 6"/><circle cx="20" cy="12" r="1"/></svg>
+            <div><b>Бесплатный выезд замерщика</b><span>Приезжаем по Сургуту в удобное для вас время — замер и расчёт без оплаты.</span></div>
+          </div>
+          <div class="info-item">
+            <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+            <div><b>Общение в сообщениях Авито</b><span>Отвечаем в течение часа. Пришлите размеры или фото помещения — сделаем предварительный расчёт.</span></div>
+          </div>
+        </div>
+        <div class="big-cta">
+          <a class="btn btn-lg" href="https://www.avito.ru/brands/d30ed29a552d823b1dbbd8396b8bca40?src=sharing" target="_blank" rel="noopener">Написать нам на Авито</a>
+        </div>
+      </div>
+
+      <a class="map-card" href="https://yandex.ru/maps/?text=%D0%A1%D1%83%D1%80%D0%B3%D1%83%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2030%20%D0%BB%D0%B5%D1%82%20%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B%2C%2011" target="_blank" rel="noopener" aria-label="Открыть на Яндекс Картах">
+        <svg class="map" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="300" fill="#EADFD0"/>
+          <path d="M0 210 Q120 170 230 200 T400 160" stroke="#F8F3EC" stroke-width="22" fill="none"/>
+          <path d="M70 0 L110 300" stroke="#F8F3EC" stroke-width="16" fill="none"/>
+          <path d="M0 90 L400 120" stroke="#F8F3EC" stroke-width="12" fill="none"/>
+          <path d="M290 0 L250 300" stroke="#F8F3EC" stroke-width="12" fill="none"/>
+          <path d="M0 250 L400 240" stroke="#F8F3EC" stroke-width="8" fill="none"/>
+          <rect x="130" y="130" width="60" height="40" rx="6" fill="#DCCDB9"/>
+          <rect x="210" y="40" width="50" height="36" rx="6" fill="#DCCDB9"/>
+          <rect x="300" y="170" width="64" height="44" rx="6" fill="#DCCDB9"/>
+          <rect x="20" y="130" width="40" height="50" rx="6" fill="#DCCDB9"/>
+          <rect x="140" y="30" width="46" height="34" rx="6" fill="#D5E0CC"/>
+          <rect x="310" y="40" width="60" height="50" rx="6" fill="#D5E0CC"/>
+        </svg>
+        <svg class="map-pin" width="44" height="58" viewBox="0 0 44 58" aria-hidden="true">
+          <path d="M22 56C22 56 4 36 4 22a18 18 0 1 1 36 0c0 14-18 34-18 34z" fill="#5C4938"/>
+          <circle cx="22" cy="22" r="8" fill="#F5F0EA"/>
+        </svg>
+        <div class="map-label">
+          <div><b>VESA · Сургут</b>ул. 30 лет Победы, 11</div>
+          <i>На карте →</i>
+        </div>
+      </a>
+    </div>
+
+    <div class="copyright">
+      <span>© <span id="year">2026</span> VESA — Мебель на заказ. Сургут.</span>
+      <span>Изготовление корпусной мебели от производителя</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<a class="fab" id="fab" href="#calculator">Рассчитать цену</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее фото">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Следующее фото">›</button>
+  <figure class="lb-figure">
+    <div class="lb-stage" id="lbStage"></div>
+    <figcaption class="lb-cap"><b id="lbTitle"></b><span id="lbDesc"></span></figcaption>
+  </figure>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var AVITO = 'https://www.avito.ru/brands/d30ed29a552d823b1dbbd8396b8bca40?src=sharing';
+
+  var $ = function(s, c){ return (c || document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------- Header ---------- */
+  var header = $('#header');
+  var burger = $('#burger');
+  var menu = $('#mobileMenu');
+  var fab = $('#fab');
+
+  function onScroll(){
+    header.classList.toggle('scrolled', window.scrollY > 20);
+    var calc = $('#calculator');
+    var contacts = $('#contacts');
+    var y = window.scrollY + window.innerHeight;
+    var nearCalc = calc && Math.abs(calc.getBoundingClientRect().top) < window.innerHeight * 0.7;
+    var nearContacts = contacts && contacts.getBoundingClientRect().top < window.innerHeight * 0.6;
+    fab.classList.toggle('hidden', window.scrollY < 500 || nearCalc || nearContacts);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  $$('a', menu).forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  window.addEventListener('resize', function(){ if (window.innerWidth >= 960) setMenu(false); });
+
+  /* ---------- Reveal on scroll ---------- */
+  var reveals = $$('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el, i){
+      el.style.transitionDelay = (i % 3) * 80 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- Toast ---------- */
+  var toast = $('#toast'), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3800);
+  }
+
+  /* ---------- Calculator ---------- */
+  var typeBtns = $$('#calcType button');
+  var lenInput = $('#calcLen');
+  var lenOut = $('#lenOut');
+  var resOut = $('#calcResult');
+  var sendBtn = $('#calcSend');
+  var currentType = 'kitchen';
+
+  function fmt(n){ return n.toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₽'; }
+  function currentPrice(){
+    var active = $('#calcType button.active');
+    return parseInt(active.getAttribute('data-price'), 10);
+  }
+  function fmtLen(v){ return String(v).replace('.', ','); }
+  function updateCalc(){
+    var len = parseFloat(lenInput.value);
+    lenOut.textContent = fmtLen(len);
+    resOut.textContent = fmt(Math.round(len * currentPrice()));
+    var pct = (len - lenInput.min) / (lenInput.max - lenInput.min) * 100;
+    lenInput.style.background = 'linear-gradient(90deg,#fff ' + pct + '%,rgba(255,255,255,.3) ' + pct + '%)';
+  }
+  function setType(type){
+    currentType = type;
+    typeBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-type') === type); });
+    updateCalc();
+  }
+  typeBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setType(b.getAttribute('data-type')); });
+  });
+  lenInput.addEventListener('input', updateCalc);
+
+  $$('[data-calc]').forEach(function(a){
+    a.addEventListener('click', function(){ setType(a.getAttribute('data-calc')); });
+  });
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? resolve() : reject();
+      }catch(e){ reject(e); }
+    });
+  }
+  sendBtn.addEventListener('click', function(){
+    var name = currentType === 'kitchen' ? 'Кухня' : 'Шкаф';
+    var text = 'Здравствуйте! Хочу уточнить стоимость. Тип: ' + name +
+      ', длина: ' + fmtLen(lenInput.value) + ' п.м., ориентировочный расчёт на сайте: ' + resOut.textContent + '.';
+    copyText(text).then(function(){
+      showToast('Расчёт скопирован — вставьте его в чат на Авито');
+    }).catch(function(){
+      showToast('Откройте чат на Авито и напишите: ' + name + ', ' + fmtLen(lenInput.value) + ' п.м.');
+    });
+  });
+  updateCalc();
+
+  /* ---------- Portfolio filters ---------- */
+  var works = $$('.work');
+  $$('#filters button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      $$('#filters button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      works.forEach(function(w){
+        var show = f === 'all' || w.getAttribute('data-cat') === f;
+        w.classList.toggle('hide', !show);
+      });
+    });
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lb = $('#lightbox'), lbStage = $('#lbStage'), lbTitle = $('#lbTitle'), lbDesc = $('#lbDesc');
+  var visibleWorks = [], lbIndex = 0, touchX = null;
+
+  function showSlide(i){
+    lbIndex = (i + visibleWorks.length) % visibleWorks.length;
+    var w = visibleWorks[lbIndex];
+    var file = $('.ph', w).getAttribute('data-file');
+    lbStage.innerHTML = '';
+    var img = new Image();
+    img.alt = w.getAttribute('data-title');
+    img.onerror = function(){
+      lbStage.innerHTML = '';
+      var fb = document.createElement('div');
+      fb.className = 'lb-fallback';
+      fb.textContent = 'Фото: ' + file;
+      lbStage.appendChild(fb);
+    };
+    img.src = file;
+    lbStage.appendChild(img);
+    lbTitle.textContent = w.getAttribute('data-title');
+    lbDesc.textContent = w.getAttribute('data-desc');
+  }
+  function openLb(work){
+    visibleWorks = works.filter(function(w){ return !w.classList.contains('hide'); });
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    showSlide(visibleWorks.indexOf(work));
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    lbStage.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+  works.forEach(function(w){ w.addEventListener('click', function(){ openLb(w); }); });
+  $('#lbClose').addEventListener('click', closeLb);
+  $('#lbPrev').addEventListener('click', function(e){ e.stopPropagation(); showSlide(lbIndex - 1); });
+  $('#lbNext').addEventListener('click', function(e){ e.stopPropagation(); showSlide(lbIndex + 1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') showSlide(lbIndex - 1);
+    if (e.key === 'ArrowRight') showSlide(lbIndex + 1);
+  });
+  lb.addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) showSlide(lbIndex + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  /* ---------- Misc ---------- */
+  $('#year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
